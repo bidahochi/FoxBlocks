@@ -330,6 +330,8 @@ public class RecipeHandler extends AbstractRecipeHandler{
         GameRegistry.addShapelessRecipe(new ItemStack(ItemIDs.rust.item, 4), Items.water_bucket, Items.iron_ingot);
         GameRegistry.addShapelessRecipe(new ItemStack(ItemIDs.rust.item, 16), Items.water_bucket, new ItemStack(ItemIDs.ironSlice.item, 1));
         GameRegistry.addShapelessRecipe(new ItemStack(ItemIDs.bucket_of_lean.item, 1), Items.water_bucket, Items.milk_bucket, new ItemStack(ItemIDs.leanDust.item), new ItemStack(ItemIDs.leanDust.item));
+        GameRegistry.addShapelessRecipe(new ItemStack(ItemIDs.bucket_of_asphalt.item, 1), Items.bucket, new ItemStack(ItemIDs.roadTar.item, 1));//good enough for now
+
         for (ItemStack loggy : log) {
             GameRegistry.addShapelessRecipe(new ItemStack(BlockIDs.woodchips.block, 16), loggy, loggy, new ItemStack(ItemIDs.bolsterChisel.item));
         }

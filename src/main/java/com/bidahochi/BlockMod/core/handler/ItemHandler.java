@@ -2,6 +2,7 @@ package com.bidahochi.BlockMod.core.handler;
 
 import com.bidahochi.BlockMod.FoxBlocks;
 import com.bidahochi.BlockMod.items.*;
+import com.bidahochi.BlockMod.items.Bucket.ItemBucketASPHALT;
 import com.bidahochi.BlockMod.items.Bucket.ItemBucketLEAN;
 import com.bidahochi.BlockMod.items.Bucket.ItemBucketTBEA;
 import cpw.mods.fml.common.registry.GameRegistry;
@@ -63,6 +64,11 @@ public class ItemHandler {
             Block tempLiquidBlock = GameRegistry.findBlock(FoxBlocks.MODID, FluidIDs.liquid_lean.blockName);
             ItemIDs.bucket_of_lean.item = new ItemBucketLEAN(tempLiquidBlock, ItemIDs.bucket_of_lean.iconName);
             SetupFluidContainer(FluidIDs.liquid_lean, ItemIDs.bucket_of_lean, tempLiquidBlock);
+        }
+        { // Creates the bucket and adds the item to the bucket registry so that buckets work on it
+            Block tempLiquidBlock = GameRegistry.findBlock(FoxBlocks.MODID, FluidIDs.liquid_asphalt.blockName);
+            ItemIDs.bucket_of_asphalt.item = new ItemBucketASPHALT(tempLiquidBlock, ItemIDs.bucket_of_asphalt.iconName);
+            SetupFluidContainer(FluidIDs.liquid_asphalt, ItemIDs.bucket_of_asphalt, tempLiquidBlock);
         }
 
         for (ItemIDs items : ItemIDs.values())

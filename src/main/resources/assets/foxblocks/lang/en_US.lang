@@ -2869,6 +2869,9 @@ fluid.foxblocks.liquid_tbea=Liquid TBEA
 item.foxblocks:bucket_of_lean.name=Cup of LEAN
 tile.fluid.foxblocks.liquid_lean.name=LEAN
 fluid.foxblocks.liquid_lean=LEAN
+item.foxblocks:bucket_of_asphalt.name=Bucket of Asphalt
+tile.fluid.foxblocks.liquid_asphalt.name=Liquid Asphalt
+fluid.foxblocks.liquid_asphalt=Liquid Asphalt
 
 tile.display_frame.name=Display Frame
 tile.display_frame.item_only.name=Display Frame (Item Only)

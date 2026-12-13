@@ -42,6 +42,7 @@ public enum ItemIDs {
 
     bucket_of_tbea("bucket_of_tbea", "bucket_of_tbea","bucket_of_tbea"),
     bucket_of_lean("bucket_of_lean", "bucket_of_lean","bucket_of_lean"),
+    bucket_of_asphalt("bucket_of_asphalt", "bucket_of_asphalt","bucket_of_asphalt"),
     ;
 
     public Item item;

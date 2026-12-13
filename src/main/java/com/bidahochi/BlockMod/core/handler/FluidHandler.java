@@ -17,6 +17,7 @@ public class FluidHandler
     {
         buildNewFluid(FluidIDs.liquid_tbea.blockName, Material.water, foxBlocksCreativeTabFactory, "fluids/tbea/liquid_tbea");
         buildNewFluid(FluidIDs.liquid_lean.blockName, Material.water, foxBlocksCreativeTabFactory, "fluids/lean");
+        buildNewFluid(FluidIDs.liquid_asphalt.blockName, Material.lava, foxBlocksCreativeTabFactory, "fluids/asphalt");
     }
 
     private static void buildNewFluid(String nameOfFluid, Material material, CreativeTabs creativeTabs, String texturePath)
