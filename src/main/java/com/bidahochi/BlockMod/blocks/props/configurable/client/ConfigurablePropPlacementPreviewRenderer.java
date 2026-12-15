@@ -27,27 +27,24 @@ import org.lwjgl.BufferUtils;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL13;
 
-import java.nio.ByteBuffer;
 import java.nio.FloatBuffer;
 
-/** Renders a depth-correct screen-door ghost at a prop's prospective position. */
+/** Renders a translucent ghost at a prop's prospective position. */
 @SideOnly(Side.CLIENT)
 public final class ConfigurablePropPlacementPreviewRenderer
 {
 
     /** Y coordinate where vanilla ItemBlock rejects placement of a solid block. */
     private static final int SOLID_BLOCK_PLACEMENT_CEILING = 255;
-    /** Fifty-percent screen-door mask used for valid placements. */
-    private static final ByteBuffer VALID_STIPPLE = createStipplePattern(0xAA, 0x55);
-    /** Twenty-five-percent screen-door mask used for obstructed placements. */
-    private static final ByteBuffer BLOCKED_STIPPLE = createStipplePattern(0x88, 0x22);
+    private static final float VALID_OPACITY = 0.5F;
+    private static final float BLOCKED_OPACITY = 0.25F;
     /** Texture-combiner color used to mark an obstructed placement. */
     private static final FloatBuffer BLOCKED_TEXTURE_COLOR =
             createTextureColor(1.0F, 0.1F, 0.1F, 1.0F);
 
     /**
-     * Draws a depth-correct placement ghost without replacing the normal highlight.
-     * Valid placements use a neutral screen-door overlay; blocked placements use red.
+     * Draws a translucent placement ghost without replacing the normal highlight.
+     * Valid placements use a neutral overlay; blocked placements use red.
      *
      * @param event Forge highlight event containing the target, player, and partial tick
      */
@@ -154,7 +151,7 @@ public final class ConfigurablePropPlacementPreviewRenderer
                 );
     }
 
-    /** Resolves item appearance and draws one camera-relative screen-door model. */
+    /** Resolves item appearance and draws one camera-relative translucent model. */
     private void renderPreview(
             ItemBlockConfigurableProp item,
             ItemStack stack,
@@ -210,15 +207,12 @@ public final class ConfigurablePropPlacementPreviewRenderer
                         | GL11.GL_CURRENT_BIT
                         | GL11.GL_DEPTH_BUFFER_BIT
                         | GL11.GL_POLYGON_BIT
-                        | GL11.GL_POLYGON_STIPPLE_BIT
                         | GL11.GL_TEXTURE_BIT
         );
         try
         {
-            GL11.glDisable(GL11.GL_BLEND);
             GL11.glEnable(GL11.GL_DEPTH_TEST);
             GL11.glDepthFunc(GL11.GL_LEQUAL);
-            GL11.glDepthMask(true);
             GL11.glEnable(GL11.GL_TEXTURE_2D);
             GL11.glEnable(GL11.GL_ALPHA_TEST);
             GL11.glAlphaFunc(GL11.GL_GREATER, 0.01F);
@@ -226,10 +220,6 @@ public final class ConfigurablePropPlacementPreviewRenderer
             {
                 configureBlockedTextureColor();
             }
-            GL11.glEnable(GL11.GL_POLYGON_STIPPLE);
-            ByteBuffer stipple = (valid ? VALID_STIPPLE : BLOCKED_STIPPLE).duplicate();
-            stipple.rewind();
-            GL11.glPolygonStipple(stipple);
             GL11.glEnable(GL11.GL_POLYGON_OFFSET_FILL);
             GL11.glPolygonOffset(-1.0F, -10.0F);
             GL11.glTranslated(
@@ -241,6 +231,34 @@ public final class ConfigurablePropPlacementPreviewRenderer
                             - RenderManager.renderPosZ
             );
 
+            // Record the nearest textured surface before blending. Without this pass,
+            // the prop's interior and rear faces show through its front face.
+            GL11.glDisable(GL11.GL_BLEND);
+            GL11.glColorMask(false, false, false, false);
+            GL11.glDepthMask(true);
+            GL11.glPushMatrix();
+            try
+            {
+                ConfigurablePropModelRenderHelper.renderModel(
+                        definition,
+                        model,
+                        rotation,
+                        item.isModelFlipped(stack),
+                        appearance,
+                        texture,
+                        1.0F
+                );
+            }
+            finally
+            {
+                GL11.glPopMatrix();
+            }
+
+            GL11.glColorMask(true, true, true, true);
+            GL11.glDepthMask(false);
+            GL11.glDepthFunc(GL11.GL_EQUAL);
+            GL11.glEnable(GL11.GL_BLEND);
+            GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
             ConfigurablePropModelRenderHelper.renderModel(
                     definition,
                     model,
@@ -248,7 +266,7 @@ public final class ConfigurablePropPlacementPreviewRenderer
                     item.isModelFlipped(stack),
                     appearance,
                     texture,
-                    1.0F
+                    valid ? VALID_OPACITY : BLOCKED_OPACITY
             );
         }
         finally
@@ -257,22 +275,6 @@ public final class ConfigurablePropPlacementPreviewRenderer
             GL11.glPopAttrib();
             GL11.glPopMatrix();
         }
-    }
-
-    /** Creates a repeating 32-by-32 two-row polygon stipple mask. */
-    private static ByteBuffer createStipplePattern(int evenRowByte, int oddRowByte)
-    {
-        ByteBuffer pattern = BufferUtils.createByteBuffer(128);
-        for (int row = 0; row < 32; row++)
-        {
-            byte rowByte = (byte) ((row & 1) == 0 ? evenRowByte : oddRowByte);
-            for (int columnByte = 0; columnByte < 4; columnByte++)
-            {
-                pattern.put(rowByte);
-            }
-        }
-        pattern.flip();
-        return pattern;
     }
 
     /** Configures texture RGB to be multiplied by the blocked-placement red. */
