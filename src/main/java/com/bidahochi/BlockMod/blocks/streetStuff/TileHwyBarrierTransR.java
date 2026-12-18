@@ -31,4 +31,10 @@ public class TileHwyBarrierTransR extends BaseTileEntity
             return AxisAlignedBB.getBoundingBox(xCoord-1, yCoord-1, zCoord-1, xCoord+1, yCoord+1, zCoord+1);
         }
     }
+
+    @SideOnly(Side.CLIENT)
+    public double getMaxRenderDistanceSquared()
+    {
+        return 16384.0D;
+    }
 }
