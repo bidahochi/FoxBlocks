@@ -979,7 +979,9 @@ public class BlockHandler
         BlockIDs.bridgeA_Center.block = new BridgeA_Center(Material.wood);
         BlockIDs.bridgeA_CenterDiag.block = new BridgeA_CenterDiag(Material.wood);
         BlockIDs.bridgeA_X_Side_Top.block = new BridgeA_X_Side_top(Material.wood);
+        BlockIDs.bridgeA_X_Side_TopHalf.block = new BridgeA_X_Side_topHalf(Material.wood);
         BlockIDs.bridgeA_X_Side_TopDiag.block = new BridgeA_X_Side_topDiag(Material.wood);
+        BlockIDs.bridgeA_X_Side_TopDiagHalf.block = new BridgeA_X_Side_topDiagHalf(Material.wood);
         BlockIDs.bridgeA_X_Side_Bottom.block = new BridgeA_X_Side_Bottom(Material.wood);
         BlockIDs.bridgeA_X_Side_BottomDiag.block = new BridgeA_X_Side_BottomDiag(Material.wood);
         BlockIDs.bridgeA_X_Side_Top2.block = new BridgeA_X_Side_Top5x(Material.wood);
@@ -1156,7 +1158,9 @@ public class BlockHandler
         GameRegistry.registerTileEntity(TileBridgeA_Center.class, "bridgeA_Center.tile");
         GameRegistry.registerTileEntity(TileBridgeA_CenterDiag.class, "bridgeA_CenterDiag.tile");
         GameRegistry.registerTileEntity(TileBridgeA_X_Side_Center_Top.class, "bridgeA_X_Side_Center_Top.tile");
+        GameRegistry.registerTileEntity(TileBridgeA_X_Side_Center_TopHalf.class, "bridgeA_X_Side_Center_TopHalf.tile");
         GameRegistry.registerTileEntity(TileBridgeA_X_Side_Center_TopDiag.class, "bridgeA_X_Side_Center_TopDiag.tile");
+        GameRegistry.registerTileEntity(TileBridgeA_X_Side_Center_TopDiagHalf.class, "bridgeA_X_Side_Center_TopDiagHalf.tile");
         GameRegistry.registerTileEntity(TileBridgeA_X_Side_Center_Bottom.class, "bridgeA_X_Side_Center_Bottom.tile");
         GameRegistry.registerTileEntity(TileBridgeA_X_Side_Center_BottomDiag.class, "bridgeA_X_Side_Center_BottomDiag.tile");
         GameRegistry.registerTileEntity(TileBridgeA_X_Side_Center_Top5x.class, "bridgeA_X_Side_Center_Top2.tile");

@@ -93,7 +93,9 @@ public class RenderBlockHandler {
         ClientRegistry.bindTileEntitySpecialRenderer(TileBridgeA_Center.class, new RenderBridgeA_Center());
         ClientRegistry.bindTileEntitySpecialRenderer(TileBridgeA_CenterDiag.class, new RenderBridgeA_CenterDiag());
         ClientRegistry.bindTileEntitySpecialRenderer(TileBridgeA_X_Side_Center_Top.class, new RenderBridgeA_X_Side_Top());
+        ClientRegistry.bindTileEntitySpecialRenderer(TileBridgeA_X_Side_Center_TopHalf.class, new RenderBridgeA_X_Side_TopHalf());
         ClientRegistry.bindTileEntitySpecialRenderer(TileBridgeA_X_Side_Center_TopDiag.class, new RenderBridgeA_X_Side_TopDiag());
+        ClientRegistry.bindTileEntitySpecialRenderer(TileBridgeA_X_Side_Center_TopDiagHalf.class, new RenderBridgeA_X_Side_TopDiagHalf());
         ClientRegistry.bindTileEntitySpecialRenderer(TileBridgeA_X_Side_Center_Bottom.class, new RenderBridgeA_X_Side_Bottom());
         ClientRegistry.bindTileEntitySpecialRenderer(TileBridgeA_X_Side_Center_BottomDiag.class, new RenderBridgeA_X_Side_BottomDiag());
         ClientRegistry.bindTileEntitySpecialRenderer(TileBridgeA_X_Side_Center_Top5x.class, new RenderBridgeA_X_Side_Top5x());

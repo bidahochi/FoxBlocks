@@ -182,8 +182,10 @@ public class FoxBlocks
                 BlockIDs.bridgeA_X_Side_Bottom2.GetBlock(),
                 BlockIDs.bridgeA_X_Side_BottomDiag.GetBlock(),
                 BlockIDs.bridgeA_X_Side_Top.GetBlock(),
+                BlockIDs.bridgeA_X_Side_TopHalf.GetBlock(),
                 BlockIDs.bridgeA_X_Side_Top2.GetBlock(),
-                BlockIDs.bridgeA_X_Side_TopDiag.GetBlock()
+                BlockIDs.bridgeA_X_Side_TopDiag.GetBlock(),
+                BlockIDs.bridgeA_X_Side_TopDiagHalf.GetBlock()
         ));
 
         ScrollBlockRegistry.register(3, ScrollBlockRegistry.of(
