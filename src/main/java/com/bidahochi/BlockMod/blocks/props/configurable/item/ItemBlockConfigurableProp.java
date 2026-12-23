@@ -91,7 +91,7 @@ public class ItemBlockConfigurableProp extends ItemBlock
     @Override
     public ItemStack onItemRightClick(ItemStack stack, World world, EntityPlayer player)
     {
-        if (world.isRemote == false)
+        if (world.isRemote)
         {
             player.openGui(
                     FoxBlocks.instance,

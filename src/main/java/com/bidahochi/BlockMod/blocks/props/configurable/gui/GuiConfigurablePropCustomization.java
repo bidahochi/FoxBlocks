@@ -353,6 +353,12 @@ public class GuiConfigurablePropCustomization extends GuiScreen
             updateColorAppearance();
             updateOffsetFromFields();
             updatePlacementRotationFromField();
+            ItemStack held = player.getHeldItem();
+            if (player.inventory.currentItem == slot && held != null
+                    && held.getItem() instanceof ItemBlockConfigurableProp)
+            {
+                ((ItemBlockConfigurableProp) held.getItem()).setAppearance(held, appearance);
+            }
             PacketHandler.sendPacketToServer(
                     new PacketConfigureConfigurablePropItem(
                             slot,
