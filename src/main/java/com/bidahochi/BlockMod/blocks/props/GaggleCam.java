@@ -1,8 +1,12 @@
 package com.bidahochi.BlockMod.blocks.props;
 
 import com.bidahochi.BlockMod.FoxBlocks;
+import com.bidahochi.BlockMod.core.handler.ConfigHandler;
+import com.google.gson.JsonObject;
+import com.sun.jndi.toolkit.url.Uri;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import net.minecraft.block.Block;
 import net.minecraft.block.BlockContainer;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
@@ -15,7 +19,16 @@ import net.minecraft.util.IIcon;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
+import org.apache.http.client.methods.CloseableHttpResponse;
+import org.apache.http.client.methods.HttpPost;
+import org.apache.http.entity.StringEntity;
+import org.apache.http.impl.client.CloseableHttpClient;
+import org.apache.http.impl.client.HttpClientBuilder;
 
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.net.URL;
+import java.net.URLConnection;
 import java.util.List;
 
 public class GaggleCam extends BlockContainer {
@@ -77,6 +90,27 @@ public class GaggleCam extends BlockContainer {
     public boolean renderAsNormalBlock(){
         return false;
     }
+
+    @Override
+    public void onBlockDestroyedByPlayer(World world, int x, int y, int z, int p_149664_5_) {
+        super.onBlockDestroyedByPlayer(world, x, y, z, p_149664_5_);
+        if (ConfigHandler.GaggleWebhookUrl.isEmpty() || world.isRemote) return;
+
+        try {
+            CloseableHttpClient httpClient = HttpClientBuilder.create().build();
+            HttpPost httpPost = new HttpPost(ConfigHandler.GaggleWebhookUrl);
+            httpPost.setHeader("content-type", "application/json");
+            JsonObject req = new JsonObject();
+            req.addProperty("content", "ILLEGAL REMOVAL OF GAGGLE CAMERA AT [" + x + "," + y + "," + z + "]. THE AUTHORITIES HAVE BEEN ALERTED." );
+            httpPost.setEntity(new StringEntity(req.toString()));
+
+            httpClient.execute(httpPost);
+        } catch (Exception ignored) {
+            ignored.printStackTrace();
+        }
+    }
+
+
 
     @Override
     public void onBlockPlacedBy(World world, int x, int y, int z, EntityLivingBase entity, ItemStack stack){

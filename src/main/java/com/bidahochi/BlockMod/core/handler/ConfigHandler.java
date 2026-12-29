@@ -13,8 +13,8 @@ public class ConfigHandler
      * When enabled this removes certain blocks/items that may be a little too much
      * for younger audiences
      */
-    public static Boolean SanitizeMod;
-
+    public static boolean SanitizeMod;
+    public static String GaggleWebhookUrl;
     public static void init(File configFile)
     {
         Configuration cf = new Configuration(configFile);
@@ -22,6 +22,7 @@ public class ConfigHandler
         {
             cf.load();
             SanitizeMod = cf.get(CATEGORY_GENERAL, "SanitizeMod", false).getBoolean(false);
+            GaggleWebhookUrl = cf.get(CATEGORY_GENERAL, "GaggleWebhookUrl", "").getString();
         }
         catch (Exception e)
         {
